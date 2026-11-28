@@ -1,23 +1,27 @@
 .section {
-  padding: var(--section-padding) 0;
+  padding: 48px 0;
 }
 
 h2 {
-  margin: 0 0 40px;
+  margin: 0 0 32px;
   font-size: 28px;
   font-weight: 600;
   color: var(--text);
 }
 
 .hero {
-  padding: var(--section-padding) 0;
+  padding: 64px 0 48px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
+}
+
+.intro {
+  align-self: center;
 }
 
 .eyebrow {
@@ -36,10 +40,17 @@ h1 {
 
 .lead {
   max-width: 60ch;
-  margin: 0 0 32px;
+  margin: 0 0 24px;
   font-size: 19px;
   line-height: 1.6;
   color: var(--text-body);
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
 }
 
 .actions {
@@ -87,19 +98,78 @@ h1 {
   }
 }
 
-.facts {
-  padding-left: 32px;
-  border-left: 1px solid var(--border-strong);
+/* Featured project card */
+.featured {
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-button);
 
-  dl {
-    margin: 0;
+  h3 {
+    margin: 4px 0 8px;
   }
+}
+
+.featured-label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.featured-media {
+  margin-bottom: 20px;
+
+  img,
+  .placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-button);
+  }
+
+  img {
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+
+  .placeholder {
+    background: var(--surface-placeholder);
+  }
+}
+
+.featured-status {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--status-soon);
+
+  &.is-live {
+    color: var(--status-live);
+  }
+}
+
+.featured-summary {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.featured-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
 
   a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    overflow-wrap: anywhere;
+    font-weight: 500;
     color: var(--accent);
 
     &:hover {
@@ -113,27 +183,24 @@ h1 {
   }
 }
 
-.facts-label {
-  margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+/* Strip under the hero: email, availability, location */
+.strip {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 1fr;
+  gap: 24px 32px;
+  margin: 56px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
 }
 
-.fact {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-
-  &:last-child {
-    border-bottom: none;
-  }
-
+.strip-item {
   dt {
-    margin: 0 0 2px;
+    margin: 0 0 4px;
     font-size: 13px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
@@ -141,15 +208,33 @@ h1 {
     margin: 0;
     font-size: 16px;
     line-height: 1.5;
-    color: var(--text);
+    color: var(--text-body);
     overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+
+    &:hover {
+      color: var(--accent-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
   }
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  align-items: center;
+  gap: 0 8px;
+  color: var(--text-muted);
 }
 
 .about {
@@ -253,18 +338,29 @@ h1 {
     gap: 40px;
   }
 
-  .facts {
-    padding-left: 0;
-    padding-top: 24px;
-    border-left: none;
-    border-top: 1px solid var(--border-strong);
+  .featured {
+    max-width: 480px;
+  }
+
+  .strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .strip {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
   }
 }
 
 @media (max-width: 480px) {
-  .hero,
+  .hero {
+    padding: 40px 0 32px;
+  }
+
   .section {
-    padding: 48px 0;
+    padding: 32px 0;
   }
 
   h1 {

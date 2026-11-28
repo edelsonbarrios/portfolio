@@ -1,57 +1,86 @@
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="intro">
-      <p class="eyebrow">{{ profile.title }}</p>
-      <h1>{{ profile.name }}</h1>
-      <p class="lead">{{ profile.intro }}</p>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="intro">
+        <p class="eyebrow">{{ profile.title }}</p>
+        <h1>{{ profile.name }}</h1>
+        <p class="lead">{{ profile.intro }}</p>
 
-      <div class="actions">
-        <a class="btn btn-primary" routerLink="/" fragment="projects"
-          >View projects</a
-        >
-        <a
-          class="btn btn-outline"
-          [href]="profile.resumeUrl"
-          [attr.download]="profile.resumeFileName"
-          >Download resume</a
-        >
+        <div class="stack-tags">
+          @for (tag of profile.stackTags; track tag) {
+            <app-tag-chip [label]="tag" />
+          }
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" routerLink="/" fragment="projects"
+            >View projects</a
+          >
+          <a
+            class="btn btn-outline"
+            [href]="profile.resumeUrl"
+            [attr.download]="profile.resumeFileName"
+            >Download resume</a
+          >
+        </div>
       </div>
+
+      <aside class="featured" aria-label="Featured project">
+        <p class="featured-label">Featured project</p>
+
+        <div class="featured-media">
+          @if (featuredImage) {
+            <img
+              [src]="featuredImage"
+              [alt]="'Screenshot of ' + featured.title"
+            />
+          } @else {
+            <div class="placeholder" aria-hidden="true"></div>
+          }
+        </div>
+
+        <p class="featured-status" [class.is-live]="featured.status === 'live'">
+          {{ featuredStatus }}
+        </p>
+        <h3>{{ featured.title }}</h3>
+        <p class="featured-summary">{{ featured.summary }}</p>
+
+        <div class="featured-links">
+          <a [routerLink]="['/projects', featured.slug]">Case study</a>
+          @if (featured.links.live) {
+            <a [href]="featured.links.live" target="_blank" rel="noopener"
+              >Live demo</a
+            >
+          }
+        </div>
+      </aside>
     </div>
 
-    <aside class="facts" aria-label="Quick facts">
-      <p class="facts-label">Quick facts</p>
-      <dl>
-        <div class="fact">
-          <dt>Based in</dt>
-          <dd>{{ profile.location }}</dd>
-        </div>
-        <div class="fact">
-          <dt>Open to</dt>
-          <dd>{{ profile.availability }}</dd>
-        </div>
-        <div class="fact">
-          <dt>Stack</dt>
-          <dd>{{ profile.stack }}</dd>
-        </div>
-        <div class="fact">
-          <dt>Email</dt>
-          <dd>
-            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-          </dd>
-        </div>
-        <div class="fact">
-          <dt>Profiles</dt>
-          <dd class="profile-links">
+    <dl class="strip">
+      <div class="strip-item">
+        <dt>Email</dt>
+        <dd>
+          <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          <span class="profile-links">
             <a [href]="profile.linkedin" target="_blank" rel="noopener"
               >LinkedIn</a
             >
+            <span aria-hidden="true">·</span>
             <a [href]="profile.github" target="_blank" rel="noopener"
               >GitHub</a
             >
-          </dd>
-        </div>
-      </dl>
-    </aside>
+          </span>
+        </dd>
+      </div>
+      <div class="strip-item">
+        <dt>Open to</dt>
+        <dd>{{ profile.openTo }}</dd>
+      </div>
+      <div class="strip-item">
+        <dt>Based in</dt>
+        <dd>{{ profile.location }}</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
