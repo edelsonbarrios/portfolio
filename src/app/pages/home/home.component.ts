@@ -5,6 +5,8 @@ import { projects } from '../../data/projects';
 import { skills } from '../../data/skills';
 import { ProjectRowComponent } from '../../shared/project-row/project-row.component';
 import { SeoService } from '../../shared/seo';
+import { experience, Experience } from '../../data/experience';
+import { education, Education } from '../../data/education';
 
 @Component({
   selector: 'app-home',
@@ -19,6 +21,8 @@ export class HomeComponent {
   protected readonly profile = profile;
   protected readonly projects = projects;
   protected readonly skills = skills;
+  protected readonly education = education;
+  protected readonly experience = experience;
 
   constructor() {
     this.seo.set({

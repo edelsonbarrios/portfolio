@@ -6,33 +6,51 @@
       <p class="lead">{{ profile.intro }}</p>
 
       <div class="actions">
+        <a class="btn btn-primary" routerLink="/" fragment="projects"
+          >View projects</a
+        >
         <a
-          class="btn btn-primary"
+          class="btn btn-outline"
           [href]="profile.resumeUrl"
           [attr.download]="profile.resumeFileName"
           >Download resume</a
         >
-        <a class="btn btn-outline" routerLink="/" fragment="projects"
-          >View projects</a
-        >
       </div>
     </div>
 
-    <aside class="contact" aria-label="Contact">
-      <p class="contact-label">Contact</p>
-      <ul>
-        <li>
-          <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-        </li>
-        <li>
-          <a [href]="profile.linkedin" target="_blank" rel="noopener"
-            >LinkedIn</a
-          >
-        </li>
-        <li>
-          <a [href]="profile.github" target="_blank" rel="noopener">GitHub</a>
-        </li>
-      </ul>
+    <aside class="facts" aria-label="Quick facts">
+      <p class="facts-label">Quick facts</p>
+      <dl>
+        <div class="fact">
+          <dt>Based in</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Open to</dt>
+          <dd>{{ profile.availability }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Stack</dt>
+          <dd>{{ profile.stack }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Email</dt>
+          <dd>
+            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Profiles</dt>
+          <dd class="profile-links">
+            <a [href]="profile.linkedin" target="_blank" rel="noopener"
+              >LinkedIn</a
+            >
+            <a [href]="profile.github" target="_blank" rel="noopener"
+              >GitHub</a
+            >
+          </dd>
+        </div>
+      </dl>
     </aside>
   </div>
 </section>
@@ -43,6 +61,56 @@
     <div class="project-list">
       @for (p of projects; track p.slug) {
         <app-project-row [project]="p" />
+      }
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <h2>About me</h2>
+    <div class="about">
+      @for (paragraph of profile.about; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="container">
+    <h2>Experience</h2>
+    <div class="entries">
+      @for (job of experience; track job.role) {
+        <article class="entry">
+          <header class="entry-head">
+            <h3>{{ job.role }}</h3>
+            <p class="entry-dates">{{ job.dates }}</p>
+          </header>
+          <p class="entry-org">{{ job.organization }}</p>
+          <ul class="entry-bullets">
+            @for (bullet of job.bullets; track $index) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <div class="container">
+    <h2>Education</h2>
+    <div class="entries">
+      @for (item of education; track item.school) {
+        <article class="entry">
+          <header class="entry-head">
+            <h3>{{ item.degree }}</h3>
+            <p class="entry-dates">{{ item.graduated }}</p>
+          </header>
+          <p class="entry-org">{{ item.school }}</p>
+        </article>
       }
     </div>
   </div>
@@ -59,34 +127,5 @@
         </div>
       }
     </dl>
-  </div>
-</section>
-
-<section id="contact" class="section get-in-touch">
-  <div class="container">
-    <h2>Get in touch</h2>
-    <p>
-      The quickest way to reach me is by email. You can also find me on
-      LinkedIn and GitHub.
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" [href]="'mailto:' + profile.email"
-        >Email me</a
-      >
-      <a
-        class="btn btn-outline"
-        [href]="profile.linkedin"
-        target="_blank"
-        rel="noopener"
-        >LinkedIn</a
-      >
-      <a
-        class="btn btn-outline"
-        [href]="profile.github"
-        target="_blank"
-        rel="noopener"
-        >GitHub</a
-      >
-    </div>
   </div>
 </section>

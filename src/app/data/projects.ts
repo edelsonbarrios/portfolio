@@ -65,8 +65,7 @@ export const projects: Project[] = [
         'Login is through Google authentication.',
       role:
         'I built BudgetFlow end to end. On the Spring Boot backend I wrote the REST endpoints, entities, repositories, services and the PostgreSQL database design, including Google ID token verification and JWT login. ' +
-        'I built the Angular frontend (routing, services, pagination, reactive forms) and deployed the app: Vercel for the frontend, Render for the backend and Neon for the database.' +
-        'I also deployed the app: Vercel for the frontend, Render for the backend and Neon for the database.',
+        'I built the Angular frontend (routing, services, pagination, reactive forms) and deployed the app: Vercel for the frontend, Render for the backend and Neon for the database.',
       features: [
         'Monthly budgets with expense tracking by category',
         'Recurring expenses',
@@ -87,8 +86,8 @@ export const projects: Project[] = [
   {
     slug: 'formal-rental-attire',
     title: 'Formal Rental Attire',
-    status: 'deploying-soon',
-    statusLabel: 'Deploying soon',
+    status: 'live',
+    statusLabel: 'Live · Deployed on Vercel, Render and Neon',
     summary:
       'A formal wear rental system where customers browse and reserve attire online and send a GCash payment reference, while staff manage inventory and confirm rentals from an admin side.',
     architecture: 'CQRS with Mediator',
@@ -117,7 +116,7 @@ export const projects: Project[] = [
       features: [
         'Google OAuth sign-in',
         'Customers browse clothes with rental price, available quantity and rental days, and reserve them online',
-        'Customers send a GCash reference number with a screenshot as payment proof, and staff confirm the payment to confirm the reservation',
+        'Customers send a GCash reference number as payment proof, and staff confirm the payment to confirm the reservation',
         'Inventory management: stock entry, stock adjustment, and purchase orders from creation through receiving stock',
         'Employee accounts with role-based access, timestamped audit logs, and archiving and restoring of records',
       ],
@@ -125,7 +124,7 @@ export const projects: Project[] = [
         'I chose CQRS with Mediator because I wanted to learn how proper system design and architecture work, and to practice clean coding. ' +
         'Each action, such as creating a reservation, confirming a rental or receiving stock, is its own command or query with its own handler. ' +
         'This keeps the code easy to read and makes the application easier to scale. ' +
-        'I built the thesis project with a layered Repository, Service, Controller structure, so the two projects let me compare both approaches.',
+        'The thesis project, which I worked on with a team of four, uses a layered Repository, Service, Controller structure, so the two projects let me compare both approaches.',
       challenges: [
         'Keeping inventory consistent across stock changes.',
         'Designing the database and the relationships between its tables.',
